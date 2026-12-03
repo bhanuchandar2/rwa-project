@@ -1,0 +1,31 @@
+{
+  "name": "rwa-tokenization-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Real-World Asset (RWA) Tokenization Infrastructure",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n \"api,web\" -c \"cyan,magenta\" \"npm run dev --workspace=@rwa/api\" \"npm run dev --workspace=@rwa/web\"",
+    "dev:api": "npm run dev --workspace=@rwa/api",
+    "dev:web": "npm run dev --workspace=@rwa/web",
+    "test:db": "npm run test:db --workspace=@rwa/api",
+    "test:auth": "npm run test:auth --workspace=@rwa/api",
+    "test:frontend-auth": "npm run test:frontend-auth --workspace=@rwa/api",
+    "test:milestone2": "npm run test:milestone2 --workspace=@rwa/api",
+    "test:milestone3": "npm run test:milestone3 --workspace=@rwa/api",
+    "test:milestone4": "npm run test:milestone4 --workspace=@rwa/api",
+    "test:milestone5": "npm run test:milestone5 --workspace=@rwa/api",
+    "test:milestone6": "npm run test:milestone6 --workspace=@rwa/api",
+    "test:milestone7": "npm run test:milestone7 --workspace=@rwa/api",
+    "test:milestone8": "npm run test:milestone8 --workspace=@rwa/api",
+    "test:contracts": "npm run test --workspace=@rwa/contracts",
+    "format": "prettier --write \"**/*.{js,jsx,json,md}\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "prettier": "^3.5.3"
+  }
+}

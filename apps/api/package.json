@@ -1,0 +1,31 @@
+{
+  "name": "@rwa/api",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test:db": "node src/scripts/test-db.js",
+    "test:auth": "node src/scripts/test-auth.js",
+    "test:frontend-auth": "node src/scripts/test-frontend-auth.js",
+    "test:milestone2": "node src/scripts/test-milestone2.js",
+    "test:milestone3": "node src/scripts/test-milestone3.js",
+    "test:milestone4": "node src/scripts/test-milestone4.js",
+    "test:milestone5": "node src/scripts/test-milestone5.js",
+    "test:milestone6": "node src/scripts/test-milestone6.js",
+    "test:milestone7": "node src/scripts/test-milestone7.js",
+    "test:milestone8": "node src/scripts/test-milestone8.js"
+  },
+  "dependencies": {
+    "@rwa/shared": "*",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "ethers": "^6.13.0",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.12.1",
+    "multer": "^2.5.0"
+  }
+}
