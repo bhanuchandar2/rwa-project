@@ -3,7 +3,7 @@ const { Offering } = require('../models/Offering.model');
 const { Subscription } = require('../models/Subscription.model');
 const { Holding } = require('../models/Holding.model');
 const { Asset } = require('../models/Asset.model');
-const { User } = require('../models/user.model');
+const { User } = require('../models/User.model');
 const { BlockchainService } = require('./blockchain.service');
 
 class OfferingService {
