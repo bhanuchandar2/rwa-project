@@ -1,6 +1,6 @@
-const { Distribution } = require('../models/Distribution.model');
-const { Holding } = require('../models/Holding.model');
-const { Asset } = require('../models/Asset.model');
+const { Distribution } = require('../models/distribution.model');
+const { Holding } = require('../models/holding.model');
+const { Asset } = require('../models/asset.model');
 
 class DistributionService {
   /**

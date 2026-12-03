@@ -1,9 +1,9 @@
 const crypto = require('crypto');
-const { Offering } = require('../models/Offering.model');
-const { Subscription } = require('../models/Subscription.model');
-const { Holding } = require('../models/Holding.model');
-const { Asset } = require('../models/Asset.model');
-const { User } = require('../models/User.model');
+const { Offering } = require('../models/offering.model');
+const { Subscription } = require('../models/subscription.model');
+const { Holding } = require('../models/holding.model');
+const { Asset } = require('../models/asset.model');
+const { User } = require('../models/user.model');
 const { BlockchainService } = require('./blockchain.service');
 
 class OfferingService {

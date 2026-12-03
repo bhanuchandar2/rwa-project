@@ -1,5 +1,5 @@
-const { Holding } = require('../models/Holding.model');
-const { Asset } = require('../models/Asset.model');
+const { Holding } = require('../models/holding.model');
+const { Asset } = require('../models/asset.model');
 const { User } = require('../models/user.model');
 const { COMPLIANCE_REASON_CODES } = require('@rwa/shared');
 

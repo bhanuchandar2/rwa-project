@@ -1,5 +1,5 @@
 const { verifyAccessToken } = require('../utils/jwt');
-const { User } = require('../models/User.model');
+const { User } = require('../models/user.model');
 
 /**
  * Authentication Middleware:

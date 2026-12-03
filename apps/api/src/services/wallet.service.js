@@ -1,5 +1,5 @@
 const crypto = require('crypto');
-const { User } = require('../models/User.model');
+const { User } = require('../models/user.model');
 
 // Validates Ethereum address format: 0x followed by 40 hex chars
 const ETH_ADDRESS_REGEX = /^0x[a-fA-F0-9]{40}$/;

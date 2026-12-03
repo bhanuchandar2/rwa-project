@@ -1,7 +1,7 @@
-const { BlockchainEvent } = require('../models/BlockchainEvent.model');
-const { Holding } = require('../models/Holding.model');
-const { User } = require('../models/User.model');
-const { Asset } = require('../models/Asset.model');
+const { BlockchainEvent } = require('../models/blockchainevent.model');
+const { Holding } = require('../models/holding.model');
+const { User } = require('../models/user.model');
+const { Asset } = require('../models/asset.model');
 
 class BlockchainListenerService {
   /**

@@ -1,5 +1,5 @@
-const { Asset } = require('../models/Asset.model');
-const { Valuation } = require('../models/Valuation.model');
+const { Asset } = require('../models/asset.model');
+const { Valuation } = require('../models/valuation.model');
 const { calculateFileHash } = require('../utils/fileUpload');
 const { BlockchainService } = require('./blockchain.service');
 

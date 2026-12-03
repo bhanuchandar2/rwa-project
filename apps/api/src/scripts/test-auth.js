@@ -3,7 +3,7 @@ require('dotenv').config({ path: path.resolve(__dirname, '../../.env') });
 
 const mongoose = require('mongoose');
 const { connectDB, disconnectDB } = require('../config/db');
-const { User } = require('../models/User.model');
+const { User } = require('../models/user.model');
 const { AuthService } = require('../services/auth.service');
 const { verifyAccessToken } = require('../utils/jwt');
 

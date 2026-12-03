@@ -1,13 +1,13 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { Asset } = require('../models/Asset.model');
-const { Valuation } = require('../models/Valuation.model');
-const { Offering } = require('../models/Offering.model');
-const { Holding } = require('../models/Holding.model');
-const { Distribution } = require('../models/Distribution.model');
-const { BlockchainEvent } = require('../models/BlockchainEvent.model');
-const { AuditLog } = require('../models/AuditLog.model');
+const { Asset } = require('../models/asset.model');
+const { Valuation } = require('../models/valuation.model');
+const { Offering } = require('../models/offering.model');
+const { Holding } = require('../models/holding.model');
+const { Distribution } = require('../models/distribution.model');
+const { BlockchainEvent } = require('../models/blockchainevent.model');
+const { AuditLog } = require('../models/auditlog.model');
 const { AuditService } = require('./audit.service');
 const { buildZipBuffer } = require('../utils/zipBuilder');
 

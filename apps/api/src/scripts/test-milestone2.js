@@ -9,8 +9,8 @@ require('dotenv').config({ path: path.resolve(__dirname, '../../.env') });
 const mongoose = require('mongoose');
 const { app } = require('../app');
 const { connectDB } = require('../config/db');
-const { User } = require('../models/User.model');
-const { KycRecord } = require('../models/KycRecord.model');
+const { User } = require('../models/user.model');
+const { KycRecord } = require('../models/kycrecord.model');
 const { generateTokens } = require('../utils/jwt');
 
 const TEST_PORT = 5097;

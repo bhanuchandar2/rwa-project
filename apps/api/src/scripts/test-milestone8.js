@@ -5,9 +5,9 @@ const zlib = require('zlib');
 require('dotenv').config({ path: path.resolve(__dirname, '../../.env') });
 const mongoose = require('mongoose');
 const http = require('http');
-const { User } = require('../models/User.model');
-const { Asset } = require('../models/Asset.model');
-const { AuditLog } = require('../models/AuditLog.model');
+const { User } = require('../models/user.model');
+const { Asset } = require('../models/asset.model');
+const { AuditLog } = require('../models/auditlog.model');
 const { app } = require('../app');
 
 let server;

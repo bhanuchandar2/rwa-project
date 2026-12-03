@@ -1,7 +1,7 @@
 const crypto = require('crypto');
-const { AuditLog } = require('../models/AuditLog.model');
-const { Asset } = require('../models/Asset.model');
-const { KycRecord } = require('../models/KycRecord.model');
+const { AuditLog } = require('../models/auditlog.model');
+const { Asset } = require('../models/asset.model');
+const { KycRecord } = require('../models/kycrecord.model');
 
 const GENESIS_PREV_HASH = '0'.repeat(64);
 

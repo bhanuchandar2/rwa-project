@@ -2,9 +2,9 @@ const path = require('path');
 require('dotenv').config({ path: path.resolve(__dirname, '../../.env') });
 const mongoose = require('mongoose');
 const { User } = require('../models/user.model');
-const { Asset } = require('../models/Asset.model');
-const { Holding } = require('../models/Holding.model');
-const { Distribution } = require('../models/Distribution.model');
+const { Asset } = require('../models/asset.model');
+const { Holding } = require('../models/holding.model');
+const { Distribution } = require('../models/distribution.model');
 const { app } = require('../app');
 const http = require('http');
 

@@ -2,7 +2,7 @@ const path = require('path');
 require('dotenv').config({ path: path.resolve(__dirname, '../../.env') });
 const mongoose = require('mongoose');
 const { connectDB, disconnectDB } = require('../config/db');
-const { User } = require('../models/User.model');
+const { User } = require('../models/user.model');
 
 /**
  * Basic database connectivity test script (Standard JavaScript).

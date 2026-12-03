@@ -11,9 +11,9 @@ require('dotenv').config({ path: path.resolve(__dirname, '../../.env') });
 const mongoose = require('mongoose');
 const { app } = require('../app');
 const { connectDB } = require('../config/db');
-const { User } = require('../models/User.model');
-const { Asset } = require('../models/Asset.model');
-const { Valuation } = require('../models/Valuation.model');
+const { User } = require('../models/user.model');
+const { Asset } = require('../models/asset.model');
+const { Valuation } = require('../models/valuation.model');
 const { generateTokens } = require('../utils/jwt');
 
 const TEST_PORT = 5096;

@@ -1,5 +1,5 @@
-const { KycRecord } = require('../models/KycRecord.model');
-const { User } = require('../models/User.model');
+const { KycRecord } = require('../models/kycrecord.model');
+const { User } = require('../models/user.model');
 const { calculateFileHash } = require('../utils/fileUpload');
 
 // Simulated Sanctioned / High-Risk Jurisdictions List (PRD FR-1.4 & Section 9.3)
