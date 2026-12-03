@@ -3,9 +3,10 @@ const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
 
-const UPLOADS_DIR = process.env.VERCEL
-  ? path.join('/tmp', 'rwa-uploads', 'kyc')
-  : path.resolve(__dirname, '../../uploads/kyc');
+const UPLOADS_DIR =
+  process.env.VERCEL || process.env.VERCEL_ENV
+    ? path.join('/tmp', 'rwa-uploads', 'kyc')
+    : path.resolve(__dirname, '../../uploads/kyc');
 // Ensure upload directory exists
 if (!fs.existsSync(UPLOADS_DIR)) {
   fs.mkdirSync(UPLOADS_DIR, { recursive: true });

@@ -2,6 +2,7 @@ const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
+const { connectDB } = require('./config/db');
 const { authRouter } = require('./routes/auth.routes');
 const { kycRouter, complianceRouter } = require('./routes/kyc.routes');
 const { walletRouter } = require('./routes/wallet.routes');
@@ -26,6 +27,22 @@ app.use(express.json());
 
 // Server boot timestamp for uptime tracking
 const startTime = Date.now();
+
+// Ensure MongoDB connection in serverless environments (e.g., Vercel) where server.js is not invoked
+app.use(async (req, _res, next) => {
+  if (mongoose.connection.readyState === 1 || !process.env.MONGODB_URI) {
+    return next();
+  }
+  try {
+    await connectDB();
+    return next();
+  } catch (err) {
+    if (req.path === '/api/health') {
+      return next();
+    }
+    return next(err);
+  }
+});
 
 // Health Check Endpoint (PRD Component Verification)
 app.get('/api/health', (_req, res) => {
@@ -65,7 +82,11 @@ app.use('/api/v1/audit', auditRouter);
 app.use('/api/v1/reports', reportsRouter);
 
 // Static file serving for uploads (development document inspection)
-app.use('/uploads', express.static(path.resolve(__dirname, '../uploads')));
+const staticUploadsDir =
+  process.env.VERCEL || process.env.VERCEL_ENV
+    ? path.join('/tmp', 'rwa-uploads')
+    : path.resolve(__dirname, '../uploads');
+app.use('/uploads', express.static(staticUploadsDir));
 
 // 404 handler for unknown routes
 app.use((_req, res) => {
@@ -91,4 +112,7 @@ app.use((err, _req, res, _next) => {
   });
 });
 
-module.exports = { app };
+// Export the Express app directly as default CommonJS export for Vercel serverless runtime,
+// while preserving `{ app }` named property for existing local scripts.
+app.app = app;
+module.exports = app;

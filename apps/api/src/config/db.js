@@ -1,10 +1,20 @@
 const mongoose = require('mongoose');
 
+let cachedConnectPromise = null;
+
 /**
  * Reusable MongoDB Connection Manager using Mongoose (Standard JavaScript).
  * Reads the connection string from the MONGODB_URI environment variable.
  */
 async function connectDB() {
+  if (mongoose.connection.readyState === 1) {
+    return mongoose;
+  }
+
+  if (cachedConnectPromise) {
+    return cachedConnectPromise;
+  }
+
   const uri = process.env.MONGODB_URI;
 
   if (!uri) {
@@ -14,21 +24,25 @@ async function connectDB() {
     );
   }
 
-  try {
-    const conn = await mongoose.connect(uri, {
+  cachedConnectPromise = mongoose
+    .connect(uri, {
       serverSelectionTimeoutMS: 15000, // 15-second timeout for reliable cloud handshake
       socketTimeoutMS: 45000,
       connectTimeoutMS: 15000,
       maxPoolSize: 10,
+    })
+    .then((conn) => {
+      console.log(`[MongoDB] Connected successfully to host: ${conn.connection.host}`);
+      console.log(`[MongoDB] Database name: ${conn.connection.name}`);
+      return conn;
+    })
+    .catch((error) => {
+      cachedConnectPromise = null;
+      console.error('[MongoDB] Connection error:', error.message);
+      throw error;
     });
 
-    console.log(`[MongoDB] Connected successfully to host: ${conn.connection.host}`);
-    console.log(`[MongoDB] Database name: ${conn.connection.name}`);
-    return conn;
-  } catch (error) {
-    console.error('[MongoDB] Connection error:', error.message);
-    throw error;
-  }
+  return cachedConnectPromise;
 }
 
 /**
@@ -36,6 +50,7 @@ async function connectDB() {
  */
 async function disconnectDB() {
   try {
+    cachedConnectPromise = null;
     await mongoose.disconnect();
     console.log('[MongoDB] Disconnected successfully');
   } catch (error) {
