@@ -17,17 +17,43 @@ const { reportsRouter } = require('./routes/reports.routes');
 const app = express();
 
 // Middlewares
-const allowedOrigins = [
-  'http://localhost:3000',
-  'https://rwa-project-web.vercel.app'
-];
+const envOrigins = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
 
-app.use(cors({
-  origin: allowedOrigins,
+const staticAllowedOrigins = new Set([
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
+  'https://rwa-project-web.vercel.app',
+  ...envOrigins,
+]);
+
+const corsOptions = {
+  origin(origin, callback) {
+    if (!origin) {
+      return callback(null, true);
+    }
+    const normalizedOrigin = origin.trim().replace(/\/+$/, '');
+    if (
+      staticAllowedOrigins.has(normalizedOrigin) ||
+      /^https:\/\/rwa-project-web(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(normalizedOrigin)
+    ) {
+      return callback(null, true);
+    }
+    const corsErr = new Error(`Origin ${origin} is not allowed by CORS`);
+    corsErr.statusCode = 403;
+    corsErr.code = 'CORS_ORIGIN_DENIED';
+    return callback(corsErr, false);
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization']
-}));
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+  optionsSuccessStatus: 204,
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
 app.use(express.json());
 
@@ -48,6 +74,20 @@ app.use(async (req, _res, next) => {
     }
     return next(err);
   }
+});
+
+// Root & Favicon Endpoints (prevent unnecessary 404s on backend deployment URL)
+app.get('/', (_req, res) => {
+  res.status(200).json({
+    success: true,
+    service: 'rwa-backend-api',
+    message: 'RWA Tokenization Platform API is running',
+    health: '/api/health',
+  });
+});
+
+app.get('/favicon.ico', (_req, res) => {
+  res.status(204).end();
 });
 
 // Health Check Endpoint (PRD Component Verification)

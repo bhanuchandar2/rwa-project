@@ -3,7 +3,9 @@
  * Standard JavaScript (ESM for Next.js)
  */
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000')
+  .trim()
+  .replace(/\/+$/, '');
 
 /**
  * Standard HTTP request wrapper with JSON handling and token injection.

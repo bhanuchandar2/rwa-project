@@ -10,7 +10,9 @@ export default function HomePage() {
   const [loadingHealth, setLoadingHealth] = useState(true);
   const [healthError, setHealthError] = useState(null);
 
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+  const apiUrl = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000')
+    .trim()
+    .replace(/\/+$/, '');
 
   useEffect(() => {
     fetch(`${apiUrl}/api/health`)
