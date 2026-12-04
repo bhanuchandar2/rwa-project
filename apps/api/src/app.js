@@ -37,7 +37,7 @@ const corsOptions = {
     const normalizedOrigin = origin.trim().replace(/\/+$/, '');
     if (
       staticAllowedOrigins.has(normalizedOrigin) ||
-      /^https:\/\/rwa-project-web(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(normalizedOrigin)
+      /^https:\/\/rwa-project(?:-[a-z0-9-]+)*\.vercel\.app$/i.test(normalizedOrigin)
     ) {
       return callback(null, true);
     }
